@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FloriIA — Inteligência que Floresce · Inspeção Óptica e Análise Floral</title>
+  <link rel="icon" type="image/png" href="/static/assets/favicon.png?v=14" />
+  <link rel="shortcut icon" href="/static/assets/favicon.ico?v=14" />
+  <link rel="apple-touch-icon" href="/static/assets/floriia-symbol-badge.png?v=14" />
+  <link rel="stylesheet" href="/static/styles.css?v=17" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-emblem">
+          <img
+            src="/static/assets/floriia-symbol-badge.png?v=14"
+            alt="FloriIA Symbol"
+            class="brand-symbol-img"
+            width="46"
+            height="46"
+          />
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-wordmark-wrap">
+              <img
+                src="/static/assets/floriia-wordmark-light.png?v=14"
+                alt="FloriIA"
+                class="brand-wordmark wordmark-light"
+              />
+              <img
+                src="/static/assets/floriia-wordmark-dark.png?v=15"
+                alt="FloriIA"
+                class="brand-wordmark wordmark-dark"
+              />
+              <h1 class="sr-only">FloriIA</h1>
+            </span>
+            <span class="pill-gepit" data-i18n="header.gepitPill">GEPIT Research</span>
+            <span class="pill-optical" data-i18n="header.opticalPill">Optical Vision</span>
+          </div>
+          <p class="subtitle" data-i18n-html="header.subtitleHtml">Intelligence that flourishes &middot; Optical Inspection &amp; Botanical AI &middot; <em>Kalanchoe blossfeldiana</em></p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnThemeSwitch" class="btn-theme" type="button" data-i18n-title="header.themeTitle" data-i18n-aria="header.themeTitle" title="Toggle light and dark theme" aria-label="Toggle theme">
+          🌙 Escuro
+        </button>
+        <button id="btnLangSwitch" class="btn-lang" type="button" title="Alternar idioma para Inglês (English)" aria-label="Alternar idioma">
+          🇧🇷 Português
+        </button>
+        <button id="btnPresentation" class="btn-outline" type="button" data-i18n="header.presentationMode" data-i18n-title="header.presentationTitle" title="Toggle clean presentation view">
+          Presentation Mode
+        </button>
+      </div>
+    </header>
+
+    <!-- Primary 6-Section Navigation with Icons (Unified Floral Analysis) -->
+    <nav class="main-nav" role="tablist" data-i18n-aria="nav.ariaLabel" aria-label="FloriIA Navigation">
+      <button class="nav-tab active" data-tab="dashboard" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span data-i18n="nav.dashboard">Dashboard</span>
+      </button>
+      <button class="nav-tab" data-tab="analysis" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3c0 1.2-.7 2.2-1.7 2.7 1.3-.3 2.7.2 3.4 1.3a3 3 0 0 1-1.1 4.1c-1 .6-2.2.5-3.1-.1.8 1 .9 2.4.2 3.5a3 3 0 0 1-4.1 1.1c-1-.6-1.5-1.7-1.4-2.8-.6 1-1.8 1.5-3 1.2a3 3 0 0 1-2.2-3.6c.3-1.1 1.2-2 2.3-2.2-1.1-.4-1.9-1.4-1.9-2.7a3 3 0 0 1 3-3c1.2 0 2.2.7 2.7 1.7C9.6 4.4 10.6 3 12 3z"/></svg>
+        <span data-i18n="nav.analysis">Floral Analysis</span>
+      </button>
+      <button class="nav-tab non-presentation" data-tab="dataset" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+        <span data-i18n="nav.dataset">Dataset</span>
+      </button>
+      <button class="nav-tab non-presentation" data-tab="performance" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-8"/></svg>
+        <span data-i18n="nav.performance">Model Performance</span>
+      </button>
+      <button class="nav-tab non-presentation" data-tab="history" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        <span data-i18n="nav.history">Analysis History</span>
+      </button>
+      <button class="nav-tab non-presentation" data-tab="settings" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+        <span data-i18n="nav.settings">Settings</span>
+      </button>
+    </nav>
+
+    <!-- Model status warning (hidden when loaded) -->
+    <div class="alert-banner hidden" id="modelWarning"></div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: DASHBOARD -->
+    <!-- =================================================================== -->
+    <main class="tab-panel active" id="tab-dashboard">
+      <div class="dashboard-hero-grid">
+        <section class="card">
+          <div class="hero-brand-lockup">
+            <img
+              src="/static/assets/floriia-symbol-badge.png?v=14"
+              alt="FloriIA Symbol"
+              class="hero-brand-symbol"
+              width="38"
+              height="38"
+            />
+            <span class="brand-wordmark-wrap">
+              <img
+                src="/static/assets/floriia-wordmark-light.png?v=14"
+                alt="FloriIA"
+                class="brand-wordmark hero-wordmark wordmark-light"
+              />
+              <img
+                src="/static/assets/floriia-wordmark-dark.png?v=15"
+                alt="FloriIA"
+                class="brand-wordmark hero-wordmark wordmark-dark"
+              />
+            </span>
+            <span class="pill-gepit" data-i18n="dashboard.badge">Intelligence that Flourishes · GEPIT</span>
+          </div>
+          <h2 class="dashboard-title" data-i18n="dashboard.title">Botanical Optical Inspection &amp; Classification</h2>
+          <p class="helper-copy" data-i18n-html="dashboard.descriptionHtml">
+            <strong>FloriIA</strong> analyzes <em>Kalanchoe blossfeldiana</em> flowers to validate computer vision
+            and optical acquisition workflows, mapping each detected flower color to its established experimental bean plant state.
+          </p>
+          <div class="dashboard-cta-row">
+            <button type="button" class="btn-primary" id="btnDashToAnalysis" data-i18n="dashboard.ctaAnalysis">Open Floral Analysis</button>
+            <button type="button" class="btn-purple" id="btnDashToOptical" data-i18n="dashboard.ctaOptical">Capture via Camera</button>
+            <button type="button" class="btn-outline" id="btnDashToPerformance" data-i18n="dashboard.ctaPerformance">Model Performance</button>
+          </div>
+          <div class="disclaimer-callout" style="margin-top:14px">
+            <strong data-i18n="dashboard.methodNoteTitle">Methodological Distinction:</strong>
+            <span data-i18n="dashboard.methodNoteBody">Flower colors act as visual representations in this experimental project and do not represent direct biological evidence of bean plant disease.</span>
+          </div>
+        </section>
+
+        <!-- Explicit Scientific Mapping Table: Flower Color -> Bean Plant State -->
+        <section class="card">
+          <div class="card-header">
+            <h2 data-i18n="mapping.tableTitle">Scientific Classification Reference</h2>
+            <span class="chip-purple" data-i18n="mapping.tableBadge">Flower Color &rarr; Bean State</span>
+          </div>
+          <div class="sci-table-wrap">
+            <table class="sci-table" data-i18n-aria="mapping.tableTitle" aria-label="Kalanchoe flower color to bean plant state mapping">
+              <thead>
+                <tr>
+                  <th data-i18n="mapping.colFlowerColor">Flower Color</th>
+                  <th data-i18n="mapping.colBeanState">Corresponding Bean State</th>
+                  <th data-i18n="mapping.colMeaning">Meaning</th>
+                </tr>
+              </thead>
+              <tbody id="sciMappingTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="dash-kpi-grid">
+        <div class="card kpi-card">
+          <span class="fact-label" data-i18n="dashboard.kpiModelLabel">AI Engine</span>
+          <strong class="kpi-value" id="dashModelVal" data-i18n="dashboard.loading">Loading...</strong>
+          <span class="history-sub" id="dashModelSub">Color-Aware Flower-First CNN</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="fact-label" data-i18n="dashboard.kpiOpticalLabel">Optical Acquisition</span>
+          <strong class="kpi-value" style="color:var(--botanical-500)" data-i18n="dashboard.kpiOpticalStatus">Ready</strong>
+          <span class="history-sub" data-i18n="dashboard.kpiOpticalSub">Browser Camera &amp; Device Upload</span>
+        </div>
+        <div class="card kpi-card kpi-card-dataset">
+          <span class="fact-label" data-i18n="dashboard.kpiDatasetLabel">Dataset Images</span>
+          <strong class="kpi-value" id="dashDatasetTotalVal">&mdash;</strong>
+          <span class="history-sub dash-dataset-breakdown" id="dashDatasetBreakdown">&mdash;</span>
+          <div class="dash-dataset-dots" id="dashDatasetDots"></div>
+        </div>
+        <div class="card kpi-card">
+          <span class="fact-label" data-i18n="dashboard.kpiCalibrationLabel">Optical Calibration</span>
+          <strong class="kpi-value" id="dashCalVal">&mdash;</strong>
+          <span class="history-sub" data-i18n="dashboard.kpiCalibrationSub">Per-camera validation status</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="fact-label" data-i18n="dashboard.kpiHistoryLabel">Session Analyses</span>
+          <strong class="kpi-value" id="dashHistoryVal">0</strong>
+          <span class="history-sub" data-i18n="dashboard.kpiHistorySub">Click History tab to review</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: UNIFIED FLORAL ANALYSIS (ACQUISITION + OPTICAL + AI RESULTS) -->
+    <!-- =================================================================== -->
+    <main class="tab-panel" id="tab-analysis">
+      <!-- Compact Experimental Proxy Color Mapping Bar -->
+      <section class="proxy-mapping-bar" id="proxyMappingBar" data-i18n-aria="legend.ariaLabel" aria-label="Experimental Proxy Color Mapping">
+        <div class="proxy-mapping-heading">
+          <span class="proxy-heading-dot" aria-hidden="true"></span>
+          <span data-i18n="legend.heading">EXPERIMENTAL PROXY MAPPING (FLOWER COLOR &rarr; SIMULATED BEAN CONDITION)</span>
+        </div>
+        <div class="proxy-pills-row" id="legendItems"></div>
+      </section>
+
+      <div class="lab-grid">
+        <!-- Left Column: Unified Upload/Camera Acquisition + Optical Inspection, Adjustments & Calibration -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 data-i18n="analysis.inputTitle">1. Specimen Photograph</h2>
+              <span class="history-sub" data-i18n="optical.consoleSub">Upload a photograph or capture live via camera</span>
+            </div>
+            <span class="chip-purple" id="optStatusChip" data-i18n="optical.statusReady">Ready</span>
+          </div>
+
+          <div class="source-switcher" role="tablist" data-i18n-aria="optical.sourceAria" aria-label="Acquisition source">
+            <button type="button" class="source-btn active" id="btnModeUpload" data-source="upload" data-i18n="optical.modeUpload">Device Upload</button>
+            <button type="button" class="source-btn" id="btnModeCamera" data-source="camera" data-i18n="optical.modeCamera">Camera Capture</button>
+          </div>
+
+          <!-- Upload Pane -->
+          <div class="acquisition-pane" id="paneUpload">
+            <div class="dropzone" id="optDropzone" tabindex="0" role="button" data-i18n-aria="optical.dropAria" aria-label="Upload flower image">
+              <input type="file" id="optFileInput" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden />
+              <div class="dropzone-empty" id="optDropEmpty">
+                <h3 data-i18n="analysis.dropTitle">Drop or select a Kalanchoe photo</h3>
+                <p data-i18n="optical.dropSub">JPG, JPEG, PNG or WEBP (up to 20 MB)</p>
+                <button type="button" class="btn-primary" id="btnOptChooseFile" data-i18n="analysis.btnSelectImage">Choose Image</button>
+              </div>
+              <div class="opt-file-loaded hidden" id="optFileLoaded">
+                <div class="opt-file-badge" id="optFileBadge">image.jpg</div>
+                <div class="opt-file-actions">
+                  <button type="button" class="btn-outline btn-sm" id="btnOptReplace" data-i18n="optical.btnReplace">Replace</button>
+                  <button type="button" class="btn-secondary btn-sm" id="btnOptClear" data-i18n="optical.btnRemove">Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Camera Pane -->
+          <div class="acquisition-pane hidden" id="paneCamera">
+            <div class="camera-stage" id="cameraStage">
+              <video id="cameraVideo" autoplay playsinline muted class="camera-video hidden"></video>
+              <canvas id="cameraCanvas" class="hidden"></canvas>
+              <div class="camera-reticle hidden" id="cameraReticle" aria-hidden="true">
+                <span class="ret-corner tl"></span>
+                <span class="ret-corner tr"></span>
+                <span class="ret-corner bl"></span>
+                <span class="ret-corner br"></span>
+                <span class="ret-cross"></span>
+              </div>
+              <div class="camera-placeholder" id="cameraPlaceholder">
+                <p><strong data-i18n="optical.camStandbyTitle">Camera Standby</strong></p>
+                <p class="history-sub" data-i18n-html="optical.camStandbySubHtml">Click <em>Start Camera</em> to preview and capture frames.</p>
+              </div>
+            </div>
+
+            <div class="camera-error-box hidden" id="cameraErrorBox">
+              <strong id="cameraErrorTitle" data-i18n="optical.camUnavailable">Camera unavailable</strong>
+              <p id="cameraErrorMsg"></p>
+              <button type="button" class="btn-outline btn-sm" id="btnCameraFallbackUpload" data-i18n="optical.camFallbackBtn">Switch to Upload</button>
+            </div>
+
+            <div class="camera-controls">
+              <button type="button" class="btn-primary" id="btnCamStart" data-i18n="optical.btnCamStart">Start Camera</button>
+              <button type="button" class="btn-purple" id="btnCamCapture" data-i18n="optical.btnCamCapture" disabled>Capture Photo</button>
+              <button type="button" class="btn-secondary" id="btnCamStop" data-i18n="optical.btnCamStop" disabled>Stop</button>
+            </div>
+
+            <div class="capture-strip-wrap hidden" id="captureStripWrap">
+              <div class="roi-header">
+                <span class="section-mini-title" style="margin-bottom:0" data-i18n="optical.capturedFramesTitle">Captured Frames</span>
+                <button type="button" class="btn-text" id="btnCamClearCaptures" data-i18n="optical.btnClearCaptures">Clear</button>
+              </div>
+              <div class="capture-strip" id="captureStrip"></div>
+            </div>
+          </div>
+
+          <div class="opt-progress hidden" id="optProgress">
+            <img src="/static/assets/floriia-symbol-badge.png?v=14" alt="" class="loading-brand-icon" width="22" height="22" aria-hidden="true" />
+            <div class="spinner"></div>
+            <span id="optProgressText" data-i18n="optical.progressPrepare">Preparing optical inspection...</span>
+          </div>
+
+          <!-- Integrated Optical Preview, Zoom/Pan, Before-After Compare & Quality Control -->
+          <div class="unified-inspector hidden" id="optInspectorWrap">
+            <div class="unified-inspector-bar">
+              <div class="view-mode-group" role="group" data-i18n-aria="optical.viewModeAria" aria-label="View mode">
+                <button type="button" class="vm-btn" data-vmode="original" id="btnViewOriginal" data-i18n="optical.viewOriginal">Original</button>
+                <button type="button" class="vm-btn active" data-vmode="processed" id="btnViewProcessed" data-i18n="optical.viewProcessed">Preprocessed</button>
+                <button type="button" class="vm-btn" data-vmode="compare" id="btnViewCompare" data-i18n="optical.viewCompare">Compare</button>
+              </div>
+              <div class="zoom-group" role="group" data-i18n-aria="optical.zoomAria" aria-label="Zoom controls">
+                <button type="button" class="zoom-btn" id="btnZoomOut" data-i18n-title="optical.zoomOutTitle" title="Zoom out">&minus;</button>
+                <span class="zoom-label" id="zoomLabel">100%</span>
+                <button type="button" class="zoom-btn" id="btnZoomIn" data-i18n-title="optical.zoomInTitle" title="Zoom in">+</button>
+                <button type="button" class="zoom-btn" id="btnZoomFit" data-i18n="optical.zoomFit" data-i18n-title="optical.zoomFitTitle" title="Fit">Fit</button>
+              </div>
+            </div>
+
+            <div class="optical-viewport unified-viewport" id="optViewport">
+              <div class="opt-pan-stage" id="optPanStage">
+                <img id="optDisplayImg" alt="Optical specimen" draggable="false" />
+                <span class="opt-corner-tag" id="optModeBadge" data-i18n="optical.tagProcessed">PREPROCESSED</span>
+              </div>
+
+              <div class="opt-compare-stage hidden" id="optCompareStage">
+                <div class="compare-wrapper">
+                  <img id="optCompareAfter" class="compare-img" alt="Preprocessed specimen" draggable="false" />
+                  <div class="compare-before-clip" id="compareBeforeClip">
+                    <img id="optCompareBefore" class="compare-img" alt="Original specimen" draggable="false" />
+                  </div>
+                  <div class="compare-divider" id="compareDivider"><span class="compare-handle">&harr;</span></div>
+                  <span class="opt-corner-tag left" data-i18n="optical.tagCompareBefore">ORIGINAL</span>
+                  <span class="opt-corner-tag right" data-i18n="optical.tagCompareAfter">PREPROCESSED</span>
+                </div>
+                <input type="range" min="5" max="95" value="50" id="compareSlider" class="compare-slider" data-i18n-aria="optical.compareSliderAria" aria-label="Before/after slider" />
+              </div>
+
+              <div class="scan-overlay hidden" id="scanOverlay">
+                <div class="scan-line"></div>
+                <div class="scan-status">
+                  <img src="/static/assets/floriia-symbol-badge.png?v=14" alt="" class="loading-brand-icon" width="22" height="22" aria-hidden="true" />
+                  <div class="spinner"></div>
+                  <span id="scanStatusText" data-i18n="analysis.scanStep1">Analyzing flower colors...</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="history-sub unified-meta-line" id="optSessionMeta" data-i18n="optical.noSpecimenMeta">No specimen loaded yet</div>
+
+            <div class="opt-telemetry" id="optTelemetry">
+              <div class="quality-banner" id="optQualityBanner">
+                <div class="quality-banner-left">
+                  <span class="reliability-dot" id="optQualityDot"></span>
+                  <div>
+                    <strong id="optQualityLabel">Image approved for analysis</strong>
+                    <div class="history-sub" id="optQualitySummary"></div>
+                  </div>
+                </div>
+                <div class="quality-score-pill" id="optQualityScore">100 / 100</div>
+              </div>
+
+              <label class="opt-use-proc unified-use-proc">
+                <input type="checkbox" id="chkSendProcessed" checked />
+                <span data-i18n="optical.sendProcessedCheck">Use preprocessed image for AI analysis</span>
+              </label>
+
+              <details class="tech-details" style="margin-top:8px">
+                <summary data-i18n="optical.auditSummary">Optical Metrics &amp; Processing Log</summary>
+                <div class="opt-advice-box" id="optAdviceBox" style="margin-top:8px">
+                  <div class="section-mini-title" data-i18n="optical.adviceTitle">Quality Guidance</div>
+                  <ul class="science-list" id="optAdviceList"></ul>
+                </div>
+                <div class="opt-metrics-grid" id="optMetricsGrid" style="margin-top:10px"></div>
+                <div id="optOpsLog" class="opt-ops-log"></div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Primary Analysis CTA Row -->
+          <div class="upload-actions">
+            <button type="button" class="btn-analyze" id="btnAnalyze" data-i18n="analysis.btnAnalyze" disabled>Start Floral Analysis</button>
+            <button type="button" class="btn-secondary hidden" id="btnReset" data-i18n="analysis.btnReset">Clear</button>
+          </div>
+
+          <!-- Quick Demo Specimens -->
+          <div class="samples-box" id="samplesBox">
+            <div class="samples-label" data-i18n="analysis.quickDemoLabel">Quick Demo Specimen:</div>
+            <div class="samples-row" id="samplesRow"></div>
+          </div>
+
+          <!-- Collapsible Image Adjustments & Optical Preprocessing -->
+          <details class="opt-cal-details">
+            <summary class="opt-cal-summary">
+              <span data-i18n="optical.preprocessTitle">Optical Adjustments &amp; Preprocessing</span>
+              <span class="chip-muted" data-i18n="optical.preprocessBadge">Color-Safe</span>
+            </summary>
+            <div class="opt-cal-body">
+              <div class="opt-toggles-grid">
+                <label class="opt-toggle"><input type="checkbox" id="chkWhiteBalance" checked /> <span data-i18n="optical.toggleWhiteBalance">White Balance</span></label>
+                <label class="opt-toggle"><input type="checkbox" id="chkBrightness" checked /> <span data-i18n="optical.toggleBrightness">Exposure</span></label>
+                <label class="opt-toggle"><input type="checkbox" id="chkContrast" checked /> <span data-i18n="optical.toggleContrast">Contrast Lift</span></label>
+                <label class="opt-toggle"><input type="checkbox" id="chkDenoise" checked /> <span data-i18n="optical.toggleDenoise">Denoising</span></label>
+                <label class="opt-toggle"><input type="checkbox" id="chkLensUndistort" checked /> <span data-i18n="optical.toggleLens">Lens Correction</span></label>
+                <label class="opt-toggle"><input type="checkbox" id="chkIllumNorm" checked /> <span data-i18n="optical.toggleIllumination">Illumination</span></label>
+                <label class="opt-toggle"><input type="checkbox" id="chkSharpen" checked /> <span data-i18n="optical.toggleSharpen">Sharpness</span></label>
+              </div>
+              <div class="opt-reprocess-row">
+                <button type="button" class="btn-outline btn-sm" id="btnOptReprocess" data-i18n="optical.btnReprocess" disabled>Re-apply</button>
+                <span class="history-sub" data-i18n="optical.originalPreservedNote">Original always preserved.</span>
+              </div>
+            </div>
+          </details>
+
+          <!-- Collapsible Optical Camera Calibration -->
+          <details class="opt-cal-details" id="optCalibrationPanel">
+            <summary class="opt-cal-summary">
+              <span data-i18n="optical.calPanelTitle">Optical Camera Calibration</span>
+              <span class="cal-status-pill cal-uncalibrated" id="calStatusPill" data-i18n="optical.calStatusUncalibrated">Uncalibrated</span>
+            </summary>
+            <div class="opt-cal-body">
+              <p class="history-sub" style="margin:0 0 10px" data-i18n="optical.calHint">
+                Calibrate using a neutral card, illumination frame, or checkerboard target.
+              </p>
+              <input type="file" id="calFileInput" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden />
+              <div class="opt-cal-btns">
+                <button type="button" class="btn-outline btn-sm" id="btnCalWbCard" data-i18n="optical.calBtnWbCard">White Balance (Neutral Card)</button>
+                <button type="button" class="btn-outline btn-sm" id="btnCalColorChart" data-i18n="optical.calBtnColorChart">Color Chart (6-Patch)</button>
+                <button type="button" class="btn-outline btn-sm" id="btnCalIllum" data-i18n="optical.calBtnIllum">Illumination Uniformity</button>
+                <button type="button" class="btn-outline btn-sm" id="btnCalCamera" data-i18n="optical.calBtnCamera">Lens (Checkerboard)</button>
+                <button type="button" class="btn-secondary btn-sm" id="btnCalReset" data-i18n="optical.calBtnReset">Reset Calibration</button>
+              </div>
+              <div class="cal-feedback hidden" id="calFeedback"></div>
+              <div class="cal-summary-grid" id="calSummaryGrid"></div>
+              <div class="cal-history-wrap">
+                <div class="section-mini-title" style="margin-top:10px" data-i18n="optical.calHistoryTitle">Calibration History</div>
+                <div id="calHistoryList" class="cal-history-list"></div>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- Right Column: Clear Scientific Classification & Flower Detections -->
+        <section class="card">
+          <div class="card-header">
+            <h2 data-i18n="analysis.resultsTitle">2. Classification &amp; Flower Count</h2>
+            <span class="chip-purple" id="modelBadge">FloriIA</span>
+          </div>
+
+          <div class="result-placeholder" id="resultPlaceholder">
+            <div class="placeholder-graphic" aria-hidden="true">
+              <div class="ring ring-1"></div>
+              <div class="ring ring-2"></div>
+              <img src="/static/assets/floriia-symbol-badge.png?v=14" alt="" class="empty-brand-symbol" width="60" height="60" />
+            </div>
+            <span class="placeholder-badge-pill" data-i18n="analysis.readyBadge">AI Ready</span>
+            <h3 data-i18n="analysis.awaitingTitle">No Analysis Yet</h3>
+            <p data-i18n-html="analysis.awaitingDescHtml">
+              Upload a photograph or capture via camera on the left to automatically identify
+              flower colors, counts, and the corresponding bean plant state.
+            </p>
+          </div>
+
+          <div class="result-content hidden" id="resultContent">
+            <div class="reliability-bar" id="reliabilityBar">
+              <span class="reliability-dot" id="reliabilityDot"></span>
+              <span id="reliabilityText">Reliable Prediction</span>
+              <span class="latency-chip" id="latencyChip"></span>
+            </div>
+
+            <!-- EXPLICIT SCIENTIFIC CLASSIFICATION BRIDGE: Flower Color -> Bean Plant State -->
+            <div class="sci-bridge-card" id="diagnosisHero">
+              <div class="sci-bridge-grid">
+                <div class="sci-layer">
+                  <span class="sci-layer-tag" data-i18n="analysis.cvLayerTag">Computer Vision Result</span>
+                  <div class="sci-layer-primary" id="factMainColor">&mdash;</div>
+                  <div class="sci-layer-sub" id="factAdditionalWrap">
+                    <span data-i18n="analysis.additionalColorsLabel">Additional colors:</span>
+                    <strong id="factAdditionalColors" data-i18n="analysis.none">None</strong>
+                  </div>
+                </div>
+
+                <div class="sci-bridge-arrow" aria-hidden="true">&rarr;</div>
+
+                <div class="sci-layer">
+                  <span class="sci-layer-tag" data-i18n="analysis.beanLayerTag">Corresponding Bean State</span>
+                  <div class="sci-layer-primary" id="heroCondition">&mdash;</div>
+                  <div class="sci-layer-sub" id="heroSubdetail">&mdash;</div>
+                </div>
+
+                <div class="confidence-ring" id="confidenceBadge">
+                  <span class="conf-value" id="confValue">0%</span>
+                  <span class="conf-label" data-i18n="analysis.confidenceLabel">Confidence</span>
+                </div>
+              </div>
+
+              <div class="sci-bridge-meaning">
+                <strong data-i18n="analysis.interpretationTitle">Classification Meaning:</strong>
+                <span id="resultExplanation"></span>
+                <div class="sci-proxy-footnote" data-i18n="analysis.proxyDistinctionNote">
+                  Methodological note: Flower color is used as an experimental visual proxy and does not represent direct biological evidence of bean disease.
+                </div>
+              </div>
+            </div>
+
+            <!-- Uncertainty Warnings (only when relevant) -->
+            <div class="uncertainty-box hidden" id="uncertaintyBox">
+              <strong data-i18n="analysis.reliabilityNotice">Reliability Notice:</strong>
+              <ul id="uncertaintyList"></ul>
+            </div>
+
+            <!-- Detected Flowers & Per-Color Counts -->
+            <div class="counting-panel hidden" id="countingPanel">
+              <div class="roi-header">
+                <div class="section-mini-title" style="margin-bottom:0" data-i18n="analysis.countingTitle">Detected Flowers &amp; Counts</div>
+                <span class="total-flowers-badge" id="totalFlowersBadge">Total: 0</span>
+              </div>
+
+              <div class="color-summary-banner" id="colorSummaryBanner"></div>
+
+              <div class="annotated-box-wrap" id="annotatedBoxWrap">
+                <img id="annotatedFlowersImg" alt="Annotated flowers with bounding boxes" />
+              </div>
+
+              <div class="counts-grid" id="countsGrid"></div>
+
+              <div class="detections-list-wrap hidden" id="detectionsListWrap">
+                <div class="section-mini-title" style="margin-top:10px" data-i18n="analysis.individualListTitle">Individual Detections</div>
+                <div class="detections-chips" id="detectionsChips"></div>
+              </div>
+
+              <div class="yolo-save-row non-presentation" id="yoloSaveRow">
+                <button type="button" class="btn-outline btn-sm" id="btnSaveYolo" data-i18n="analysis.btnSaveYolo">Save Boxes to YOLO/COCO</button>
+                <span class="history-sub" id="yoloSaveStatus"></span>
+              </div>
+            </div>
+
+            <!-- Multi-Color Independent Category Cards (shown when multiple colors detected) -->
+            <div class="multi-detect-section hidden" id="multiDetectSection">
+              <div class="section-mini-title" id="multiDetectTitle">Detected Categories</div>
+              <div class="multi-detect-grid" id="multiDetectGrid"></div>
+            </div>
+
+            <!-- Expandable Secondary Technical Details (declutters primary screen!) -->
+            <details class="tech-details non-presentation">
+              <summary data-i18n="analysis.techDetailsToggle">Technical Details (Probabilities, ROI Isolation &amp; Optical Trace)</summary>
+              <div style="margin-top:12px; display:grid; gap:14px">
+                <div class="hidden" id="opticalContextStrip">
+                  <div class="roi-header">
+                    <div class="section-mini-title" style="margin-bottom:0" data-i18n="analysis.opticalStripTitle">Optical-to-AI Comparison</div>
+                    <span class="chip-muted" id="optCtxBadge">&mdash;</span>
+                  </div>
+                  <div class="opt-ai-strip-grid">
+                    <figure class="roi-figure"><img id="ctxOrigImg" alt="Original image" /><figcaption data-i18n="analysis.opticalStripOrig">Original</figcaption></figure>
+                    <figure class="roi-figure"><img id="ctxProcImg" alt="Preprocessed image" /><figcaption data-i18n="analysis.opticalStripProc">Preprocessed</figcaption></figure>
+                  </div>
+                </div>
+
+                <div class="hidden" id="roiPanel">
+                  <div class="roi-header">
+                    <div class="section-mini-title" style="margin-bottom:0" data-i18n="analysis.roiTitle">Isolated Flower Region</div>
+                    <span class="chip-muted" id="roiStatsChip">&mdash;</span>
+                  </div>
+                  <div class="roi-grid">
+                    <figure class="roi-figure"><img id="roiOverlayImg" alt="Flower boundary" /><figcaption data-i18n="analysis.roiBoundaryCap">Detected Boundary</figcaption></figure>
+                    <figure class="roi-figure" id="roiIsolatedWrap"><img id="roiIsolatedImg" alt="Isolated flower" /><figcaption data-i18n="analysis.roiInputCap">Isolated Flower Crop</figcaption></figure>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="section-mini-title" id="probSectionTitle">Category Probabilities</div>
+                  <div class="prob-bars" id="probBars"></div>
+                </div>
+
+                <div class="tech-grid" id="techGrid"></div>
+              </div>
+            </details>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: DATASET -->
+    <!-- =================================================================== -->
+    <main class="tab-panel" id="tab-dataset">
+      <!-- Dynamic Dataset Image Counters Summary -->
+      <section class="card dataset-summary-card" id="datasetSummaryCard">
+        <div class="card-header">
+          <div>
+            <h2 data-i18n="dataset.summaryTitle">Dataset Photographs Summary</h2>
+            <span class="history-sub" data-i18n="dataset.summarySubtitle">Live counts of original photographs and augmented training samples registered in FloriIA</span>
+          </div>
+          <div class="dataset-summary-actions">
+            <div class="dataset-total-badge" id="datasetTotalBadge">
+              <span class="dataset-total-num" id="datasetTotalNum">0</span>
+              <span class="dataset-total-label" data-i18n="dataset.totalBadgeLabel">total images</span>
+            </div>
+            <button type="button" class="btn-outline btn-sm" id="btnRefreshDatasetSummary" data-i18n="dataset.btnRefresh">Refresh</button>
+          </div>
+        </div>
+
+        <!-- Mandatory Dual Verified Totals + Augmented Difference (Never sum 169 + 515) -->
+        <div class="dataset-totals-row" id="datasetTotalsRow">
+          <div class="dataset-kpi-box dataset-kpi-primary">
+            <div class="dataset-kpi-top">
+              <span class="dataset-kpi-tag" data-i18n="dataset.kpiCompleteTag">Complete Dataset</span>
+              <strong class="dataset-kpi-num" id="datasetTotalWithAugNum">0</strong>
+            </div>
+            <div class="dataset-kpi-title" data-i18n="dataset.kpiTotalWithAugLabel">Total Images (Including Data Augmentation)</div>
+            <div class="dataset-kpi-note" id="datasetTotalEquationNote" data-i18n="dataset.kpiTotalIncludesOrig">Already includes the 169 original photographs (169 + 346 = 515)</div>
+          </div>
+
+          <div class="dataset-kpi-box dataset-kpi-original">
+            <div class="dataset-kpi-top">
+              <span class="dataset-kpi-tag" data-i18n="dataset.kpiOriginalTag">Without Augmentation</span>
+              <strong class="dataset-kpi-num" id="datasetOriginalNum">0</strong>
+            </div>
+            <div class="dataset-kpi-title" data-i18n="dataset.kpiOriginalLabel">Original Images</div>
+            <div class="dataset-kpi-note" id="datasetOriginalNote" data-i18n="dataset.kpiOriginalNote">Independently captured verified photographs</div>
+          </div>
+
+          <div class="dataset-kpi-box dataset-kpi-augmented">
+            <div class="dataset-kpi-top">
+              <span class="dataset-kpi-tag" data-i18n="dataset.kpiAugmentedTag">Additional Samples</span>
+              <strong class="dataset-kpi-num" id="datasetAugmentedNum">0</strong>
+            </div>
+            <div class="dataset-kpi-title" data-i18n="dataset.kpiAugmentedLabel">Augmented Samples</div>
+            <div class="dataset-kpi-note" data-i18n="dataset.kpiAugmentedNote">Controlled training variations (excluded from test set)</div>
+          </div>
+        </div>
+
+        <!-- Pl@ntNet Source Provenance, Baseline Reference & Curation Status Strip -->
+        <div class="dataset-provenance-strip" id="datasetPlantnetStrip">
+          <div class="prov-pill prov-plantnet">
+            <span class="prov-label" data-i18n="dataset.provPlantnetLabel">Pl@ntNet Flowers Imported</span>
+            <strong id="datasetPlantnetNum">0</strong>
+          </div>
+          <div class="prov-pill prov-baseline">
+            <span class="prov-label" data-i18n="dataset.provBaselineLabel">Baseline Preserved</span>
+            <strong id="datasetBaselineRef">169 (515 c/ aug)</strong>
+          </div>
+          <div class="prov-pill prov-pending">
+            <span class="prov-label" data-i18n="dataset.provPendingLabel">Pending Review</span>
+            <strong id="datasetPendingNum">0</strong>
+          </div>
+          <div class="prov-pill prov-rejected">
+            <span class="prov-label" data-i18n="dataset.provRejectedLabel">Rejected (QC)</span>
+            <strong id="datasetRejectedNum">0</strong>
+          </div>
+          <div class="prov-pill prov-boxes">
+            <span class="prov-label" data-i18n="dataset.provBoxesLabel">Annotated Flower Boxes</span>
+            <strong id="datasetBoxesNum">0</strong>
+          </div>
+        </div>
+
+        <div class="section-mini-title" style="margin-top:14px; margin-bottom:8px" data-i18n="dataset.perCategoryTitle">Distribution by Classification Category (Original vs. Total with Augmentation)</div>
+        <div class="dataset-counts-grid" id="datasetCountsGrid"></div>
+
+        <div class="dataset-dist-wrap" id="datasetDistWrap">
+          <div class="dataset-dist-bar" id="datasetDistBar" role="img" data-i18n-aria="dataset.distBarAria" aria-label="Dataset class distribution bar"></div>
+          <div class="dataset-dist-meta" id="datasetDistMeta"></div>
+        </div>
+      </section>
+
+      <div class="ingest-grid" style="margin-top:18px">
+        <section class="card">
+          <div class="card-header">
+            <h2 data-i18n="dataset.stageTitle">Submit Photograph for Review</h2>
+            <span class="chip-muted" data-i18n="dataset.stageBadge">Staging Queue</span>
+          </div>
+          <p class="helper-copy" data-i18n-html="dataset.stageDescHtml">
+            Submitted photographs are validated against duplicates and held in staging until manually approved.
+          </p>
+
+          <form id="stageForm" class="stage-form">
+            <label>
+              <span data-i18n="dataset.labelPhoto">Photograph (JPG, PNG, WEBP)</span>
+              <input type="file" id="stageFile" accept=".jpg,.jpeg,.png,.webp" required />
+            </label>
+            <fieldset class="checkbox-fieldset">
+              <legend data-i18n="dataset.legendColors">Flower Color Categories</legend>
+              <div class="checkbox-grid" id="stageLabelsGrid">
+                <label class="cb-pill"><input type="checkbox" name="stageLabels" value="pink_magenta" /> <span data-i18n="dataset.cbPink">Pink / Magenta (Healthy)</span></label>
+                <label class="cb-pill"><input type="checkbox" name="stageLabels" value="yellow" /> <span data-i18n="dataset.cbYellow">Yellow (Early Stress)</span></label>
+                <label class="cb-pill"><input type="checkbox" name="stageLabels" value="orange" /> <span data-i18n="dataset.cbOrange">Orange (Moderate Stress)</span></label>
+                <label class="cb-pill"><input type="checkbox" name="stageLabels" value="red" /> <span data-i18n="dataset.cbRed">Red (Severe Stress)</span></label>
+                <label class="cb-pill"><input type="checkbox" name="stageLabels" value="white" /> <span data-i18n="dataset.cbWhite">White (Uncertain)</span></label>
+              </div>
+            </fieldset>
+            <label>
+              <span data-i18n="dataset.labelAuthor">Contributor</span>
+              <input type="text" id="stageAuthor" data-i18n-placeholder="dataset.placeholderAuthor" placeholder="e.g., GEPIT Researcher" />
+            </label>
+            <label>
+              <span data-i18n="dataset.labelSource">Capture Notes</span>
+              <input type="text" id="stageSource" data-i18n-placeholder="dataset.placeholderSource" placeholder="e.g., Diffuse daylight" />
+            </label>
+            <label>
+              <span data-i18n="dataset.labelLicense">License</span>
+              <input type="text" id="stageLicense" value="User-contributed (GEPIT)" />
+            </label>
+            <button type="submit" class="btn-primary" data-i18n="dataset.btnSubmitStage">Submit to Staging</button>
+            <div class="form-feedback hidden" id="stageFeedback"></div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 data-i18n="dataset.queueTitle">Pending Review Queue</h2>
+            <button type="button" class="btn-outline btn-sm" id="btnRefreshStaging" data-i18n="dataset.btnRefresh">Refresh</button>
+          </div>
+          <div id="stagingList" class="staging-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: MODEL PERFORMANCE (REDESIGNED — CLEAN AI METRICS ONLY) -->
+    <!-- =================================================================== -->
+    <main class="tab-panel" id="tab-performance">
+      <!-- Top Model Performance KPI Strip -->
+      <div class="perf-kpi-grid" id="perfKpiGrid"></div>
+
+      <div class="science-grid">
+        <!-- Per-Class Performance Table -->
+        <section class="card">
+          <div class="card-header">
+            <h2 data-i18n="performance.perClassTableTitle">Performance by Flower Color Class</h2>
+            <span class="chip-purple" id="scienceArchBadge">&mdash;</span>
+          </div>
+          <div class="sci-table-wrap" id="perfPerClassContainer"></div>
+        </section>
+
+        <!-- Confusion Matrix -->
+        <section class="card">
+          <div class="card-header">
+            <h2 data-i18n="performance.cmTitle">Confusion Matrix (Held-Out Test Set)</h2>
+            <span class="chip-muted" id="perfTestCountBadge">&mdash;</span>
+          </div>
+          <div class="sci-table-wrap" id="perfConfusionContainer"></div>
+        </section>
+      </div>
+
+      <!-- Model Version Comparison & Detection Reliability -->
+      <div class="science-grid" style="margin-top:18px">
+        <section class="card">
+          <div class="card-header">
+            <h2 data-i18n="performance.versionsTitle">Model Version Comparison</h2>
+            <span class="chip-muted" data-i18n="performance.versionsBadge">Evolution</span>
+          </div>
+          <div class="sci-table-wrap" id="perfVersionsContainer"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 data-i18n="performance.detectionTitle">Flower Detection &amp; Counting Reliability</h2>
+            <span class="chip-purple" data-i18n="performance.detectionBadge">Flower-First</span>
+          </div>
+          <div id="perfDetectionContainer"></div>
+        </section>
+      </div>
+
+      <!-- Secondary Optical Validation & Scientific Scope in clean expandable panel -->
+      <details class="tech-details" style="margin-top:18px">
+        <summary data-i18n="performance.moreDetailsToggle">Optical Validation Summary &amp; Scientific Scope</summary>
+        <div style="margin-top:12px; display:grid; gap:14px">
+          <div id="opticalValidationMini"></div>
+          <div class="disclaimer-callout">
+            <strong data-i18n="performance.disclaimerLabel">Scientific Disclaimer:</strong>
+            <span id="scienceDisclaimer" data-i18n="performance.disclaimerText"></span>
+          </div>
+          <ul class="science-list" id="perfLimitationsList"></ul>
+        </div>
+      </details>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- TAB 6: ANALYSIS HISTORY -->
+    <!-- =================================================================== -->
+    <main class="tab-panel" id="tab-history">
+      <section class="card">
+        <div class="card-header">
+          <h2 data-i18n="history.title">Session Analysis History</h2>
+          <button type="button" class="btn-text" id="btnClearHistory" data-i18n="history.btnClear">Clear History</button>
+        </div>
+        <div class="history-empty" id="historyEmpty" data-i18n="history.empty">
+          Analyses completed during this session will appear here. Click any entry to review its full report.
+        </div>
+        <div class="history-strip hidden" id="historyStrip"></div>
+      </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- TAB 7: SETTINGS -->
+    <!-- =================================================================== -->
+    <main class="tab-panel" id="tab-settings">
+      <div class="science-grid">
+        <section class="card">
+          <div class="card-header">
+            <h2 data-i18n="settings.hwTitle">Optical Acquisition Compatibility</h2>
+            <span class="chip-purple" data-i18n="settings.hwBadge">Modular Layer</span>
+          </div>
+          <div id="hardwareCompatContainer"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 data-i18n="settings.controlsTitle">System Controls</h2>
+            <span class="chip-muted" data-i18n="settings.controlsBadge">FloriIA v2.5</span>
+          </div>
+          <p class="helper-copy" data-i18n="settings.controlsDesc">
+            Reload the trained model checkpoint and mapping configuration without restarting the server.
+          </p>
+          <div class="dashboard-cta-row">
+            <button id="btnReloadModel" class="btn-primary" type="button" data-i18n="settings.btnReload">Reload Model Checkpoint</button>
+            <button id="btnSettingsPresentation" class="btn-outline" type="button" data-i18n="settings.btnTogglePresentation">Toggle Presentation Mode</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span class="footer-brand">
+        <img src="/static/assets/floriia-symbol-badge.png?v=14" alt="FloriIA" class="footer-brand-symbol" width="22" height="22" />
+        <span data-i18n="footer.left">GEPIT Research Project &middot; FloriIA &mdash; Intelligence that Flourishes</span>
+      </span>
+      <span data-i18n="footer.right">Experimental visual proxy &mdash; not a biological bean disease diagnostic tool.</span>
+    </footer>
+  </div>
+
+  <script src="/static/i18n/pt-BR.js?v=17"></script>
+  <script src="/static/i18n/en-US.js?v=17"></script>
+  <script src="/static/i18n/i18n.js?v=14"></script>
+  <script src="/static/app.js?v=17"></script>
+</body>
+</html>

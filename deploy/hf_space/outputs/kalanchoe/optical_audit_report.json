@@ -1,0 +1,263 @@
+{
+  "installed_libraries": {
+    "cv2": false,
+    "scipy": true,
+    "numpy": true,
+    "PIL": true,
+    "torch": true,
+    "sklearn": true,
+    "albumentations": false
+  },
+  "dataset_audit": {
+    "total_original_images": 169,
+    "class_counts": {
+      "mixed_colors": 7,
+      "orange": 31,
+      "pink_magenta": 29,
+      "red": 57,
+      "white": 14,
+      "yellow": 31
+    },
+    "imbalance_ratio_max_to_min": 4.07,
+    "exact_duplicates": [],
+    "near_duplicates_hamming_le_4": [
+      {
+        "a": "yellow/wm_exp_0_141056544.jpg",
+        "b": "yellow/wm_white_16.jpg",
+        "hamming": 3
+      },
+      {
+        "a": "yellow/wm_exp_0_141056545.jpg",
+        "b": "yellow/wm_white_10.jpg",
+        "hamming": 3
+      }
+    ],
+    "optical_quality_tiers": {
+      "suitable": 159,
+      "suitable_with_limitations": 8,
+      "insufficient": 2
+    },
+    "flagged_low_quality_images": [
+      {
+        "image": "orange/wm_cat_cultivars_023.jpg",
+        "status": "suitable_with_limitations",
+        "score": 55,
+        "issues": [
+          "incomplete_flower_visibility"
+        ]
+      },
+      {
+        "image": "red/wm_cat_cultivars_015.jpg",
+        "status": "suitable_with_limitations",
+        "score": 55,
+        "issues": [
+          "incomplete_flower_visibility"
+        ]
+      },
+      {
+        "image": "red/wm_cat_cultivars_016.jpg",
+        "status": "suitable_with_limitations",
+        "score": 55,
+        "issues": [
+          "incomplete_flower_visibility"
+        ]
+      },
+      {
+        "image": "red/wm_cat_cultivars_063.jpg",
+        "status": "insufficient",
+        "score": 20,
+        "issues": [
+          "underexposure",
+          "incomplete_flower_visibility"
+        ]
+      },
+      {
+        "image": "white/wcat_01.jpg",
+        "status": "insufficient",
+        "score": 25,
+        "issues": [
+          "mild_blur",
+          "dim_lighting",
+          "incomplete_flower_visibility"
+        ]
+      },
+      {
+        "image": "white/wcat_02.jpg",
+        "status": "suitable_with_limitations",
+        "score": 55,
+        "issues": [
+          "incomplete_flower_visibility"
+        ]
+      },
+      {
+        "image": "white/wcat_03.jpg",
+        "status": "suitable_with_limitations",
+        "score": 65,
+        "issues": [
+          "underexposure"
+        ]
+      },
+      {
+        "image": "yellow/v6_pdf__yellow_florist_kalanchoe_kalanchoe_blossfe_6dddf5.jpg",
+        "status": "suitable_with_limitations",
+        "score": 55,
+        "issues": [
+          "incomplete_flower_visibility"
+        ]
+      },
+      {
+        "image": "yellow/wm_cat_main_011.jpg",
+        "status": "suitable_with_limitations",
+        "score": 55,
+        "issues": [
+          "incomplete_flower_visibility"
+        ]
+      },
+      {
+        "image": "yellow/wm_cat_main_074.jpg",
+        "status": "suitable_with_limitations",
+        "score": 55,
+        "issues": [
+          "incomplete_flower_visibility"
+        ]
+      }
+    ],
+    "optical_stats_summary": {
+      "median_sharpness": 409.7,
+      "median_luminance": 0.39,
+      "median_noise_sigma": 1.49,
+      "median_illumination_uniformity": 0.624
+    }
+  },
+  "test_split_bottleneck_audit": {
+    "total_test_images": 26,
+    "main_color_top1_matches_gt": 17,
+    "main_color_accuracy": 0.6538,
+    "false_unsupported_rejects": 2,
+    "failure_cases": [
+      {
+        "filename": "cat_69.jpg",
+        "gt_labels": [
+          "orange"
+        ],
+        "pred_main": "red",
+        "raw_top": "red",
+        "status": "mixed_reliable",
+        "ood_sim": 0.8034,
+        "ood_thresh": 0.5724,
+        "total_flowers": 5,
+        "reasons": []
+      },
+      {
+        "filename": "cat_71.jpg",
+        "gt_labels": [
+          "orange"
+        ],
+        "pred_main": "red",
+        "raw_top": "red",
+        "status": "mixed_reliable",
+        "ood_sim": 0.7954,
+        "ood_thresh": 0.5724,
+        "total_flowers": 5,
+        "reasons": []
+      },
+      {
+        "filename": "wm_cat_main_069.jpg",
+        "gt_labels": [
+          "orange"
+        ],
+        "pred_main": "red",
+        "raw_top": "orange",
+        "status": "mixed_reliable",
+        "ood_sim": 0.7541,
+        "ood_thresh": 0.5724,
+        "total_flowers": 10,
+        "reasons": []
+      },
+      {
+        "filename": "wm_cat_cultivars_069.jpg",
+        "gt_labels": [
+          "red"
+        ],
+        "pred_main": "pink_magenta",
+        "raw_top": "pink_magenta",
+        "status": "reliable",
+        "ood_sim": 0.7114,
+        "ood_thresh": 0.5724,
+        "total_flowers": 3,
+        "reasons": []
+      },
+      {
+        "filename": "wm_cat_main_014.jpg",
+        "gt_labels": [
+          "red"
+        ],
+        "pred_main": "orange",
+        "raw_top": "orange",
+        "status": "reliable",
+        "ood_sim": 0.7493,
+        "ood_thresh": 0.5724,
+        "total_flowers": 3,
+        "reasons": []
+      },
+      {
+        "filename": "wm_cat_main_064.jpg",
+        "gt_labels": [
+          "red"
+        ],
+        "pred_main": "pink_magenta",
+        "raw_top": "red",
+        "status": "mixed_reliable",
+        "ood_sim": 0.7531,
+        "ood_thresh": 0.5724,
+        "total_flowers": 9,
+        "reasons": []
+      },
+      {
+        "filename": "inat_339617473_0.jpg",
+        "gt_labels": [
+          "white"
+        ],
+        "pred_main": "unsupported",
+        "raw_top": "yellow",
+        "status": "unsupported",
+        "ood_sim": 0.4965,
+        "ood_thresh": 0.5724,
+        "total_flowers": 0,
+        "reasons": [
+          "Low feature similarity to known Kalanchoe specimens (0.50 < 0.57)."
+        ]
+      },
+      {
+        "filename": "inat_boost_361109424.jpg",
+        "gt_labels": [
+          "white"
+        ],
+        "pred_main": "unsupported",
+        "raw_top": "yellow",
+        "status": "unsupported",
+        "ood_sim": 0.5709,
+        "ood_thresh": 0.5724,
+        "total_flowers": 0,
+        "reasons": [
+          "Low feature similarity to known Kalanchoe specimens (0.57 < 0.57)."
+        ]
+      },
+      {
+        "filename": "wm_cat_cultivars_035.jpg",
+        "gt_labels": [
+          "yellow"
+        ],
+        "pred_main": "pink_magenta",
+        "raw_top": "white",
+        "status": "mixed_reliable",
+        "ood_sim": 0.6095,
+        "ood_thresh": 0.5724,
+        "total_flowers": 6,
+        "reasons": [
+          "White flowers are explicitly mapped to the auxiliary 'Uncertain' category rather than Healthy or Stressed."
+        ]
+      }
+    ]
+  }
+}

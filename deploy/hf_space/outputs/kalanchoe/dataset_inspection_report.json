@@ -1,0 +1,127 @@
+{
+  "seed": 42,
+  "config_path": "configs\\kalanchoe_augmentation.yaml",
+  "original_dataset_dir": "C:\\Users\\Daniel Vito\\.gemini\\antigravity\\scratch\\gepit-bean-disease-ai\\data\\kalanchoe\\dataset",
+  "augmented_dataset_dir": "C:\\Users\\Daniel Vito\\.gemini\\antigravity\\scratch\\gepit-bean-disease-ai\\data\\kalanchoe\\augmented\\train",
+  "augmented_manifest_csv": "C:\\Users\\Daniel Vito\\.gemini\\antigravity\\scratch\\gepit-bean-disease-ai\\data\\kalanchoe\\augmented\\augmented_manifest.csv",
+  "qc_visual_grid": "C:\\Users\\Daniel Vito\\.gemini\\antigravity\\scratch\\gepit-bean-disease-ai\\outputs\\kalanchoe\\augmentation_qc_grid.png",
+  "leakage_check_passed": true,
+  "original_split_report": {
+    "total_images": 169,
+    "total_multilabel_images": 8,
+    "corrupted_skipped": 0,
+    "duplicates_skipped": 0,
+    "classes": [
+      "pink_magenta",
+      "yellow",
+      "orange",
+      "red",
+      "white"
+    ],
+    "total_per_class": {
+      "pink_magenta": 33,
+      "yellow": 33,
+      "orange": 33,
+      "red": 61,
+      "white": 18
+    },
+    "counts_by_split": {
+      "train": {
+        "pink_magenta": 20,
+        "yellow": 18,
+        "orange": 21,
+        "red": 41,
+        "white": 10
+      },
+      "val": {
+        "pink_magenta": 9,
+        "yellow": 10,
+        "orange": 7,
+        "red": 12,
+        "white": 3
+      },
+      "test": {
+        "pink_magenta": 4,
+        "yellow": 5,
+        "orange": 5,
+        "red": 8,
+        "white": 5
+      }
+    },
+    "multilabel_by_split": {
+      "train": 4,
+      "val": 3,
+      "test": 1
+    },
+    "split_totals": {
+      "train": 106,
+      "val": 37,
+      "test": 26
+    },
+    "unique_groups": 144,
+    "low_sample_classes": []
+  },
+  "augmentation_factors": {
+    "white": 6,
+    "pink_magenta": 4,
+    "yellow": 4,
+    "orange": 3,
+    "red": 2,
+    "mixed_colors": 5
+  },
+  "augmented_images_generated_total": 346,
+  "augmented_train_per_class": {
+    "pink_magenta": 82,
+    "yellow": 73,
+    "orange": 65,
+    "red": 88,
+    "white": 58
+  },
+  "original_train_per_class": {
+    "pink_magenta": 20,
+    "yellow": 18,
+    "orange": 21,
+    "red": 41,
+    "white": 10
+  },
+  "combined_train_per_class": {
+    "pink_magenta": 102,
+    "yellow": 91,
+    "orange": 86,
+    "red": 129,
+    "white": 68
+  },
+  "post_aug_color_preservation_pass_rate": 0.9595,
+  "techniques_applied": {
+    "geometric": [
+      "rotation",
+      "horizontal_flip",
+      "vertical_flip",
+      "random_crop_scale",
+      "translation",
+      "perspective",
+      "affine_shear"
+    ],
+    "lighting_and_shading": [
+      "brightness",
+      "contrast",
+      "gamma",
+      "exposure_stops",
+      "localized_shadow",
+      "localized_highlight"
+    ],
+    "conservative_color": [
+      "class_bounded_hue",
+      "class_bounded_saturation",
+      "mild_white_balance_temperature",
+      "small_channel_jitter"
+    ],
+    "image_quality": [
+      "gaussian_noise",
+      "gaussian_blur",
+      "jpeg_compression",
+      "sharpness",
+      "resolution_scaling"
+    ]
+  }
+}

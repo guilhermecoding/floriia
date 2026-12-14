@@ -1,0 +1,587 @@
+{
+  "platform": "KalanchAI",
+  "benchmark_version": "optical_calibration_v2",
+  "test_split_size": 26,
+  "comparison": {
+    "previous_baseline_raw": {
+      "accuracy": 0.6538,
+      "correct_count": 17,
+      "false_unsupported_rejects": 2
+    },
+    "optimized_flower_first_raw": {
+      "num_samples": 26,
+      "accuracy": 0.6538,
+      "correct_count": 17,
+      "macro_precision": 0.725,
+      "macro_recall": 0.665,
+      "macro_f1": 0.6771,
+      "false_unsupported_rejects": 2,
+      "per_class": {
+        "pink_magenta": {
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1_score": 0.8,
+          "support": 4
+        },
+        "yellow": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1_score": 0.8889,
+          "support": 5
+        },
+        "orange": {
+          "precision": 0.6667,
+          "recall": 0.4,
+          "f1_score": 0.5,
+          "support": 5
+        },
+        "red": {
+          "precision": 0.625,
+          "recall": 0.625,
+          "f1_score": 0.625,
+          "support": 8
+        },
+        "white": {
+          "precision": 0.6667,
+          "recall": 0.5,
+          "f1_score": 0.5714,
+          "support": 4
+        }
+      },
+      "confusion_matrix_labels": [
+        "pink_magenta",
+        "yellow",
+        "orange",
+        "red",
+        "white",
+        "unsupported"
+      ],
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          3,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "key_pairwise_confusions": {
+        "red_vs_orange": 4,
+        "pink_vs_red": 2,
+        "yellow_vs_orange": 0,
+        "white_vs_pink_or_yellow": 1
+      },
+      "optical_quality_summary": {
+        "median_sharpness": 298.6,
+        "exposure_luminance_std": 0.1101,
+        "mean_illumination_uniformity": 0.588,
+        "mean_cielab_delta_ab": 0.0,
+        "max_cielab_delta_ab": 0.0
+      },
+      "failures": [
+        {
+          "filename": "cat_69.jpg",
+          "gt": [
+            "orange"
+          ],
+          "pred": "red",
+          "correct": false,
+          "status": "mixed_reliable",
+          "total_flowers": 5
+        },
+        {
+          "filename": "cat_71.jpg",
+          "gt": [
+            "orange"
+          ],
+          "pred": "red",
+          "correct": false,
+          "status": "mixed_reliable",
+          "total_flowers": 5
+        },
+        {
+          "filename": "wm_cat_main_069.jpg",
+          "gt": [
+            "orange"
+          ],
+          "pred": "red",
+          "correct": false,
+          "status": "mixed_reliable",
+          "total_flowers": 10
+        },
+        {
+          "filename": "wm_cat_cultivars_069.jpg",
+          "gt": [
+            "red"
+          ],
+          "pred": "pink_magenta",
+          "correct": false,
+          "status": "mixed_reliable",
+          "total_flowers": 3
+        },
+        {
+          "filename": "wm_cat_main_014.jpg",
+          "gt": [
+            "red"
+          ],
+          "pred": "orange",
+          "correct": false,
+          "status": "reliable",
+          "total_flowers": 3
+        },
+        {
+          "filename": "wm_cat_main_064.jpg",
+          "gt": [
+            "red"
+          ],
+          "pred": "pink_magenta",
+          "correct": false,
+          "status": "mixed_reliable",
+          "total_flowers": 9
+        },
+        {
+          "filename": "inat_339617473_0.jpg",
+          "gt": [
+            "white"
+          ],
+          "pred": "unsupported",
+          "correct": false,
+          "status": "unsupported",
+          "total_flowers": 0
+        },
+        {
+          "filename": "inat_boost_361109424.jpg",
+          "gt": [
+            "white"
+          ],
+          "pred": "unsupported",
+          "correct": false,
+          "status": "unsupported",
+          "total_flowers": 0
+        },
+        {
+          "filename": "wm_cat_cultivars_035.jpg",
+          "gt": [
+            "yellow"
+          ],
+          "pred": "white",
+          "correct": false,
+          "status": "mixed_reliable",
+          "total_flowers": 6
+        }
+      ]
+    },
+    "optimized_optical_plus_flower_first": {
+      "num_samples": 26,
+      "accuracy": 0.6538,
+      "correct_count": 17,
+      "macro_precision": 0.725,
+      "macro_recall": 0.665,
+      "macro_f1": 0.6771,
+      "false_unsupported_rejects": 2,
+      "per_class": {
+        "pink_magenta": {
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1_score": 0.8,
+          "support": 4
+        },
+        "yellow": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1_score": 0.8889,
+          "support": 5
+        },
+        "orange": {
+          "precision": 0.6667,
+          "recall": 0.4,
+          "f1_score": 0.5,
+          "support": 5
+        },
+        "red": {
+          "precision": 0.625,
+          "recall": 0.625,
+          "f1_score": 0.625,
+          "support": 8
+        },
+        "white": {
+          "precision": 0.6667,
+          "recall": 0.5,
+          "f1_score": 0.5714,
+          "support": 4
+        }
+      },
+      "confusion_matrix_labels": [
+        "pink_magenta",
+        "yellow",
+        "orange",
+        "red",
+        "white",
+        "unsupported"
+      ],
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          3,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "key_pairwise_confusions": {
+        "red_vs_orange": 4,
+        "pink_vs_red": 2,
+        "yellow_vs_orange": 0,
+        "white_vs_pink_or_yellow": 1
+      },
+      "optical_quality_summary": {
+        "median_sharpness": 285.4,
+        "exposure_luminance_std": 0.1071,
+        "mean_illumination_uniformity": 0.603,
+        "mean_cielab_delta_ab": 1.2,
+        "max_cielab_delta_ab": 4.98
+      },
+      "failures": [
+        {
+          "filename": "cat_69.jpg",
+          "gt": [
+            "orange"
+          ],
+          "pred": "red",
+          "correct": false,
+          "status": "mixed_reliable",
+          "total_flowers": 5
+        },
+        {
+          "filename": "cat_71.jpg",
+          "gt": [
+            "orange"
+          ],
+          "pred": "red",
+          "correct": false,
+          "status": "mixed_reliable",
+          "total_flowers": 5
+        },
+        {
+          "filename": "wm_cat_main_069.jpg",
+          "gt": [
+            "orange"
+          ],
+          "pred": "red",
+          "correct": false,
+          "status": "mixed_reliable",
+          "total_flowers": 10
+        },
+        {
+          "filename": "wm_cat_cultivars_069.jpg",
+          "gt": [
+            "red"
+          ],
+          "pred": "pink_magenta",
+          "correct": false,
+          "status": "reliable",
+          "total_flowers": 3
+        },
+        {
+          "filename": "wm_cat_main_014.jpg",
+          "gt": [
+            "red"
+          ],
+          "pred": "orange",
+          "correct": false,
+          "status": "reliable",
+          "total_flowers": 3
+        },
+        {
+          "filename": "wm_cat_main_064.jpg",
+          "gt": [
+            "red"
+          ],
+          "pred": "pink_magenta",
+          "correct": false,
+          "status": "mixed_reliable",
+          "total_flowers": 8
+        },
+        {
+          "filename": "inat_339617473_0.jpg",
+          "gt": [
+            "white"
+          ],
+          "pred": "unsupported",
+          "correct": false,
+          "status": "unsupported",
+          "total_flowers": 0
+        },
+        {
+          "filename": "inat_boost_361109424.jpg",
+          "gt": [
+            "white"
+          ],
+          "pred": "unsupported",
+          "correct": false,
+          "status": "unsupported",
+          "total_flowers": 0
+        },
+        {
+          "filename": "wm_cat_cultivars_035.jpg",
+          "gt": [
+            "yellow"
+          ],
+          "pred": "white",
+          "correct": false,
+          "status": "mixed_reliable",
+          "total_flowers": 8
+        }
+      ]
+    }
+  },
+  "calibration_validation": {
+    "white_balance_neutral_card": {
+      "before_cast_index": 0.1881,
+      "after_cast_index": 0.0001,
+      "before_delta_ab": 16.27,
+      "after_delta_ab": 0.01,
+      "validated": true,
+      "message": "Neutral reference card calibrated (gains R=0.894, G=0.993, B=1.143; neutral Δab 16.27 -> 0.01)."
+    },
+    "color_chart_6patch": {
+      "before_cast_index": null,
+      "after_cast_index": null,
+      "before_delta_ab": 8.54,
+      "after_delta_ab": 1.26,
+      "validated": true,
+      "message": "6-patch color reference calibrated (mean CIELAB Δab 8.54 -> 1.26)."
+    },
+    "illumination_flatfield": {
+      "before_uniformity": 0.701,
+      "after_uniformity": 0.793,
+      "validated": true,
+      "message": "Illumination profile calibrated (uniformity 0.701 -> 0.793; mean_lum=0.57; reflections=0.0%)."
+    },
+    "camera_checkerboard_intrinsics": {
+      "pattern_detected": true,
+      "corners_found": 63,
+      "grid_regularity_error_px": 0.0,
+      "validated": true,
+      "message": "Checkerboard target validated (63 saddle corners, grid regularity error=0.0px, estimated k1=0.0000) at 400x300px."
+    },
+    "multi_capture_color_consistency": {
+      "raw_3_temps": {
+        "num_captures": 3,
+        "mean_pairwise_delta_ab": 15.72,
+        "max_pairwise_delta_ab": 23.58,
+        "consistent": false
+      },
+      "after_warm_wb_calibration": {
+        "num_captures": 2,
+        "mean_pairwise_delta_ab": 4.69,
+        "max_pairwise_delta_ab": 4.69,
+        "consistent": true
+      }
+    }
+  },
+  "dataset_audit_summary": {
+    "total_original_images": 169,
+    "class_counts": {
+      "mixed_colors": 7,
+      "orange": 31,
+      "pink_magenta": 29,
+      "red": 57,
+      "white": 14,
+      "yellow": 31
+    },
+    "imbalance_ratio_max_to_min": 4.07,
+    "exact_duplicates": [],
+    "near_duplicates_hamming_le_4": [
+      {
+        "a": "yellow/wm_exp_0_141056544.jpg",
+        "b": "yellow/wm_white_16.jpg",
+        "hamming": 3
+      },
+      {
+        "a": "yellow/wm_exp_0_141056545.jpg",
+        "b": "yellow/wm_white_10.jpg",
+        "hamming": 3
+      }
+    ],
+    "optical_quality_tiers": {
+      "suitable": 159,
+      "suitable_with_limitations": 8,
+      "insufficient": 2
+    },
+    "flagged_low_quality_images": [
+      {
+        "image": "orange/wm_cat_cultivars_023.jpg",
+        "status": "suitable_with_limitations",
+        "score": 55,
+        "issues": [
+          "incomplete_flower_visibility"
+        ]
+      },
+      {
+        "image": "red/wm_cat_cultivars_015.jpg",
+        "status": "suitable_with_limitations",
+        "score": 55,
+        "issues": [
+          "incomplete_flower_visibility"
+        ]
+      },
+      {
+        "image": "red/wm_cat_cultivars_016.jpg",
+        "status": "suitable_with_limitations",
+        "score": 55,
+        "issues": [
+          "incomplete_flower_visibility"
+        ]
+      },
+      {
+        "image": "red/wm_cat_cultivars_063.jpg",
+        "status": "insufficient",
+        "score": 20,
+        "issues": [
+          "underexposure",
+          "incomplete_flower_visibility"
+        ]
+      },
+      {
+        "image": "white/wcat_01.jpg",
+        "status": "insufficient",
+        "score": 25,
+        "issues": [
+          "mild_blur",
+          "dim_lighting",
+          "incomplete_flower_visibility"
+        ]
+      },
+      {
+        "image": "white/wcat_02.jpg",
+        "status": "suitable_with_limitations",
+        "score": 55,
+        "issues": [
+          "incomplete_flower_visibility"
+        ]
+      },
+      {
+        "image": "white/wcat_03.jpg",
+        "status": "suitable_with_limitations",
+        "score": 65,
+        "issues": [
+          "underexposure"
+        ]
+      },
+      {
+        "image": "yellow/v6_pdf__yellow_florist_kalanchoe_kalanchoe_blossfe_6dddf5.jpg",
+        "status": "suitable_with_limitations",
+        "score": 55,
+        "issues": [
+          "incomplete_flower_visibility"
+        ]
+      },
+      {
+        "image": "yellow/wm_cat_main_011.jpg",
+        "status": "suitable_with_limitations",
+        "score": 55,
+        "issues": [
+          "incomplete_flower_visibility"
+        ]
+      },
+      {
+        "image": "yellow/wm_cat_main_074.jpg",
+        "status": "suitable_with_limitations",
+        "score": 55,
+        "issues": [
+          "incomplete_flower_visibility"
+        ]
+      }
+    ],
+    "optical_stats_summary": {
+      "median_sharpness": 409.7,
+      "median_luminance": 0.39,
+      "median_noise_sigma": 1.49,
+      "median_illumination_uniformity": 0.624
+    }
+  },
+  "counting_and_verifier_reference": null
+}
