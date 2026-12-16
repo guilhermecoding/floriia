@@ -66,7 +66,7 @@ def _pil_to_jpeg_data_url(img: Image.Image, max_side: int = 960, quality: int = 
 
 
 VALID_IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
-DATASET_DISPLAY_ORDER = ["white", "pink_magenta", "yellow", "orange", "red", "mixed_colors"]
+DATASET_DISPLAY_ORDER = ["yellow", "white", "pink_magenta", "orange", "red", "mixed_colors"]
 
 
 _MD5_STAT_CACHE: dict[tuple[str, int, int], str] = {}
@@ -93,17 +93,18 @@ def _scan_image_bucket_counts(
     scan_root: Path,
     seen_md5: set[str],
     track_plantnet: bool = False,
-) -> tuple[dict[str, int], int, int, int, int, int]:
-    """Scan a directory of class subfolders, MD5-deduplicating and tracking provenance (Pl@ntNet & GBIF)."""
+) -> tuple[dict[str, int], int, int, int, int, int, int]:
+    """Scan a directory of class subfolders, MD5-deduplicating and tracking provenance (Pl@ntNet, GBIF, User)."""
     counts: dict[str, int] = {cid: 0 for cid in DATASET_DISPLAY_ORDER}
     unclassified_count = 0
     duplicates_excluded = 0
     invalid_excluded = 0
     plantnet_count = 0
     gbif_count = 0
+    user_count = 0
 
     if not scan_root.is_dir():
-        return counts, unclassified_count, duplicates_excluded, invalid_excluded, plantnet_count, gbif_count
+        return counts, unclassified_count, duplicates_excluded, invalid_excluded, plantnet_count, gbif_count, user_count
 
     known_set = set(DATASET_DISPLAY_ORDER)
     for entry in sorted(scan_root.iterdir(), key=lambda p: p.name):
@@ -125,6 +126,8 @@ def _scan_image_bucket_counts(
                         plantnet_count += 1
                     elif img_path.name.startswith("gbif_"):
                         gbif_count += 1
+                    elif img_path.name.startswith("usr_"):
+                        user_count += 1
                 if target_bucket == "unclassified":
                     unclassified_count += 1
                 else:
@@ -143,9 +146,11 @@ def _scan_image_bucket_counts(
                     plantnet_count += 1
                 elif entry.name.startswith("gbif_"):
                     gbif_count += 1
+                elif entry.name.startswith("usr_"):
+                    user_count += 1
             unclassified_count += 1
 
-    return counts, unclassified_count, duplicates_excluded, invalid_excluded, plantnet_count, gbif_count
+    return counts, unclassified_count, duplicates_excluded, invalid_excluded, plantnet_count, gbif_count, user_count
 
 
 def _compute_live_dataset_summary(
@@ -154,21 +159,21 @@ def _compute_live_dataset_summary(
     aug_root: Path | None = None,
     plantnet_root: Path | None = None,
 ) -> dict[str, Any]:
-    """Compute live, MD5-deduplicated counts for Original, Pl@ntNet, GBIF, Augmented, Pending, and Rejected records.
+    """Compute live, MD5-deduplicated counts for Original, Pl@ntNet, GBIF, User, Augmented, Pending, and Rejected records.
 
     Guarantees:
-    - `original_images`: actual unique original photographs (169 baseline + Pl@ntNet + GBIF imports).
+    - `original_images`: actual unique original photographs (169 baseline + Pl@ntNet + GBIF + User imports).
     - `augmented_images`: actual unique augmented training samples (train split only).
     - `total_images_with_augmentation`: complete valid dataset = original + augmented (NEVER double-counted).
     """
     seen_md5: set[str] = set()
-    orig_counts, orig_unclassified, orig_dups, orig_invalid, pn_in_dataset, gbif_in_dataset = _scan_image_bucket_counts(
+    orig_counts, orig_unclassified, orig_dups, orig_invalid, pn_in_dataset, gbif_in_dataset, usr_in_dataset = _scan_image_bucket_counts(
         d_root, seen_md5, track_plantnet=True
     )
 
     aug_train_dir = (aug_root / "train") if (aug_root and (aug_root / "train").is_dir()) else aug_root
     if aug_train_dir and aug_train_dir.is_dir():
-        aug_counts, aug_unclassified, aug_dups, aug_invalid, _, _ = _scan_image_bucket_counts(aug_train_dir, seen_md5)
+        aug_counts, aug_unclassified, aug_dups, aug_invalid, _, _, _ = _scan_image_bucket_counts(aug_train_dir, seen_md5)
     else:
         aug_counts = {cid: 0 for cid in DATASET_DISPLAY_ORDER}
         aug_unclassified, aug_dups, aug_invalid = 0, 0, 0
@@ -177,7 +182,7 @@ def _compute_live_dataset_summary(
     augmented_total = sum(aug_counts.values()) + aug_unclassified
     complete_total = original_total + augmented_total
     total_unclassified = orig_unclassified + aug_unclassified
-    baseline_originals = max(0, original_total - pn_in_dataset - gbif_in_dataset)
+    baseline_originals = max(0, original_total - pn_in_dataset - gbif_in_dataset - usr_in_dataset)
 
     # Read real Pl@ntNet curation audit if present (pending_review, rejected, individual boxes)
     pn_dir = plantnet_root if plantnet_root is not None else (d_root.parent / "plantnet_import")
@@ -239,6 +244,7 @@ def _compute_live_dataset_summary(
         "baseline_original_images": baseline_originals,
         "plantnet_imported_images": pn_in_dataset,
         "gbif_imported_images": gbif_in_dataset,
+        "user_submitted_images": usr_in_dataset,
         "gbif_pending_review_count": gbif_pending_review_count,
         "gbif_red_orange_pending_count": gbif_red_orange_pending_count,
         "baseline_reference": {"original_images": 169, "total_images_with_augmentation": 515},

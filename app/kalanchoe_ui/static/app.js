@@ -393,7 +393,7 @@
 
   function renderScientificMappingTable(legendItems) {
     if (!els.sciMappingTableBody) return;
-    const coreOrder = ["pink_magenta", "yellow", "orange", "red", "white"];
+    const coreOrder = ["yellow", "white", "pink_magenta", "orange", "red"];
     const byId = {};
     (legendItems || []).forEach((it) => {
       byId[it.class_id] = it;
@@ -744,7 +744,7 @@
     (data.legend || []).forEach((it) => {
       legendById[it.class_id] = it;
     });
-    const order = ["pink_magenta", "yellow", "orange", "red", "white"];
+    const order = ["yellow", "white", "pink_magenta", "orange", "red"];
     const rowsHtml = order
       .filter((cid) => perCls[cid])
       .map((cid) => {
@@ -1783,7 +1783,7 @@
         ui_color: { primary: "#64748B", soft_bg: "#F8FAFC", border: "#CBD5E1", text: "#334155" },
       };
 
-      const order = ["white", "pink_magenta", "yellow", "orange", "red"];
+      const order = ["yellow", "white", "pink_magenta", "orange", "red"];
       if (fc.counts_by_category && fc.counts_by_category.uncertain > 0) order.push("uncertain");
       els.countsGrid.innerHTML = "";
       order.forEach((cid) => {

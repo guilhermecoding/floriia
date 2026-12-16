@@ -63,9 +63,9 @@ def _make_textured_rgb_bytes(color_rgb: tuple[int, int, int], seed: int = 1, siz
 
 def test_mapping_color_system_and_white_uncertain_rule() -> None:
     mapping = KalanchoeMapping.load(MAPPING_PATH)
-    assert mapping.supported_class_ids() == ["pink_magenta", "yellow", "orange", "red", "white"]
+    assert mapping.supported_class_ids() == ["yellow", "white", "pink_magenta", "orange", "red"]
 
-    # Reliable yellow -> Early Stress (Yellow UI color)
+    # Reliable yellow -> Healthy (Yellow UI color)
     res_yellow = mapping.resolve_prediction(
         raw_class_id="yellow",
         confidence=0.92,
@@ -75,10 +75,10 @@ def test_mapping_color_system_and_white_uncertain_rule() -> None:
         is_flower_like=True,
     )
     assert res_yellow["is_reliable"] is True
-    assert res_yellow["display_label"] == "Early Stress"
+    assert res_yellow["display_label"] == "Healthy"
     assert res_yellow["ui_color"]["primary"] == "#EAB308"
 
-    # White MUST ALWAYS resolve to Uncertain even at 99% confidence
+    # Reliable white -> Healthy
     res_white = mapping.resolve_prediction(
         raw_class_id="white",
         confidence=0.99,
@@ -87,9 +87,21 @@ def test_mapping_color_system_and_white_uncertain_rule() -> None:
         ood_threshold=0.50,
         is_flower_like=True,
     )
-    assert res_white["is_reliable"] is False
-    assert res_white["display_label"] == "Uncertain"
+    assert res_white["is_reliable"] is True
+    assert res_white["display_label"] == "Healthy"
     assert res_white["ui_color"]["primary"] == "#64748B"
+
+    # Reliable pink_magenta -> Early Stress
+    res_pink = mapping.resolve_prediction(
+        raw_class_id="pink_magenta",
+        confidence=0.91,
+        normalized_entropy=0.12,
+        ood_similarity=0.88,
+        ood_threshold=0.50,
+        is_flower_like=True,
+    )
+    assert res_pink["is_reliable"] is True
+    assert res_pink["display_label"] == "Early Stress"
 
     # Unsupported / low OOD similarity -> Unsupported & Uncertain
     res_ood = mapping.resolve_prediction(
@@ -127,10 +139,10 @@ def test_multilabel_mixed_colors_and_white_auxiliary_resolution() -> None:
     assert len(mixed["detected_categories"]) == 2
     det_ids = [c["class_id"] for c in mixed["detected_categories"]]
     assert det_ids == ["pink_magenta", "white"]
-    assert mixed["detected_categories"][0]["display_label"] == "Healthy"
-    assert mixed["detected_categories"][1]["display_label"] == "Uncertain"
+    assert mixed["detected_categories"][0]["display_label"] == "Early Stress"
+    assert mixed["detected_categories"][1]["display_label"] == "Healthy"
 
-    # Single pure White flower -> distinct visual category mapped to Uncertain (never Healthy/Stressed)
+    # Single pure White flower -> reliably mapped to Healthy
     white_only = mapping.resolve_multilabel_prediction(
         probs_by_class={
             "pink_magenta": 0.10,
@@ -144,9 +156,8 @@ def test_multilabel_mixed_colors_and_white_auxiliary_resolution() -> None:
         ood_threshold=0.35,
         is_flower_like=True,
     )
-    assert white_only["arrangement_type"] == "single_white"
-    assert white_only["display_label"] == "Uncertain"
-    assert white_only["is_reliable"] is False
+    assert white_only["display_label"] == "Healthy"
+    assert white_only["is_reliable"] is True
     assert len(white_only["detected_categories"]) == 1
     assert white_only["detected_categories"][0]["class_id"] == "white"
 

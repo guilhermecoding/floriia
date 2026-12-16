@@ -66,7 +66,7 @@ def _pil_to_jpeg_data_url(img: Image.Image, max_side: int = 960, quality: int = 
 
 
 VALID_IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
-DATASET_DISPLAY_ORDER = ["white", "pink_magenta", "yellow", "orange", "red", "mixed_colors"]
+DATASET_DISPLAY_ORDER = ["yellow", "white", "pink_magenta", "orange", "red", "mixed_colors"]
 
 
 _MD5_STAT_CACHE: dict[tuple[str, int, int], str] = {}

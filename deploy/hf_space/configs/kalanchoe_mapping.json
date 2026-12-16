@@ -11,30 +11,43 @@
     "min_image_dim": 64
   },
   "classes": {
-    "pink_magenta": {
-      "flower_color_label": "Pink / Magenta",
-      "simulated_condition": "Healthy plant",
-      "display_label": "Healthy",
-      "short_explanation": "Vibrant pink/magenta floral pattern mapped to the simulated Healthy baseline state in this experimental GEPIT prototype.",
-      "always_uncertain": false,
-      "ui_color": {
-        "primary": "#E11D74",
-        "soft_bg": "#FDF2F8",
-        "border": "#F9A8D4",
-        "text": "#9D174D"
-      }
-    },
     "yellow": {
       "flower_color_label": "Yellow",
-      "simulated_condition": "Early chlorosis",
-      "display_label": "Early Stress",
-      "short_explanation": "Yellow floral pattern mapped to the simulated Early Stress (early chlorosis) experimental category.",
+      "simulated_condition": "Healthy plant",
+      "display_label": "Healthy",
+      "short_explanation": "Yellow floral pattern mapped to the simulated Healthy baseline state in this experimental GEPIT prototype.",
       "always_uncertain": false,
       "ui_color": {
         "primary": "#EAB308",
         "soft_bg": "#FEFCE8",
         "border": "#FDE047",
         "text": "#854D0E"
+      }
+    },
+    "white": {
+      "flower_color_label": "White",
+      "simulated_condition": "Healthy plant",
+      "display_label": "Healthy",
+      "short_explanation": "White floral pattern mapped to the simulated Healthy baseline state in this experimental GEPIT prototype.",
+      "always_uncertain": false,
+      "ui_color": {
+        "primary": "#64748B",
+        "soft_bg": "#F8FAFC",
+        "border": "#CBD5E1",
+        "text": "#334155"
+      }
+    },
+    "pink_magenta": {
+      "flower_color_label": "Pink / Magenta",
+      "simulated_condition": "Early chlorosis",
+      "display_label": "Early Stress",
+      "short_explanation": "Vibrant pink/magenta floral pattern mapped to the simulated Early Stress (early chlorosis) experimental category.",
+      "always_uncertain": false,
+      "ui_color": {
+        "primary": "#E11D74",
+        "soft_bg": "#FDF2F8",
+        "border": "#F9A8D4",
+        "text": "#9D174D"
       }
     },
     "orange": {
@@ -61,19 +74,6 @@
         "soft_bg": "#FEF2F2",
         "border": "#FCA5A5",
         "text": "#991B1B"
-      }
-    },
-    "white": {
-      "flower_color_label": "White",
-      "simulated_condition": "Unclassified / insufficient visual evidence",
-      "display_label": "Uncertain",
-      "short_explanation": "White Kalanchoe flowers are recognized as a distinct visual category and explicitly mapped to the auxiliary Uncertain state rather than Healthy or Stressed.",
-      "always_uncertain": true,
-      "ui_color": {
-        "primary": "#64748B",
-        "soft_bg": "#F8FAFC",
-        "border": "#CBD5E1",
-        "text": "#334155"
       }
     }
   },

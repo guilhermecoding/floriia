@@ -29,8 +29,8 @@ using *Kalanchoe blossfeldiana* flowers as visual proxies to validate our Optica
 pipeline before real *Phaseolus vulgaris* foliar disease classification.
 
 > **Scientific Disclaimer:** Flower color categories are artificial experimental proxies
-> (`Pink/Magenta -> Healthy`, `Yellow -> Early Stress`, `Orange -> Moderate Stress`,
-> `Red -> Severe Stress`, `White -> Uncertain`) and do **not** represent biological bean
+> (`Yellow -> Healthy`, `White -> Healthy`, `Pink/Magenta -> Early Stress`,
+> `Orange -> Moderate Stress`, `Red -> Severe Stress`, `Mixed Colors -> Mixed Colors`) and do **not** represent biological bean
 > plant pathology.
 """
 

@@ -6,7 +6,10 @@ import json
 from pathlib import Path
 from typing import Any
 
+# Model/checkpoint tensor index order (must stay aligned with trained checkpoints & YOLO class IDs)
 CANONICAL_COLOR_ORDER = ["pink_magenta", "yellow", "orange", "red", "white"]
+# User-facing stress-progression display order (Healthy -> Early -> Moderate -> Severe)
+DISPLAY_COLOR_ORDER = ["yellow", "white", "pink_magenta", "orange", "red"]
 
 
 class KalanchoeMapping:
@@ -47,7 +50,7 @@ class KalanchoeMapping:
         return cls(json.loads(src.read_text(encoding="utf-8")), source_path=src)
 
     def supported_class_ids(self) -> list[str]:
-        ordered = [c for c in CANONICAL_COLOR_ORDER if c in self.classes]
+        ordered = [c for c in DISPLAY_COLOR_ORDER if c in self.classes]
         extras = [c for c in self.classes if c not in ordered]
         return ordered + extras
 
